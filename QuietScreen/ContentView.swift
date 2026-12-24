@@ -205,9 +205,9 @@ struct ChecklistView: View {
                     .contentShape(Rectangle())
                     .onTapGesture {
                         guard !locked else { return }
-                        var set = doneSet
+                        var set = (try? JSONDecoder().decode(Set<String>.self, from: doneIDs)) ?? []
                         if set.contains(item.id) { set.remove(item.id) } else { set.insert(item.id) }
-                        doneSet = set
+                        doneIDs = (try? JSONEncoder().encode(set)) ?? Data()
                     }
                 }
             }

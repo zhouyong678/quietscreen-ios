@@ -1,0 +1,48 @@
+QuietScreen iOS — 0 元上架步骤（GitHub Actions 免费 macOS 构建）
+
+已完成（无需操作）：
+- com.quietscreen.ios Bundle ID 注册 + IN_APP_PURCHASE capability
+- App Store 签名描述文件（ACTIVE）
+- .github/workflows/ios-release.yml（免费 macos-15 构建并上传 ASC）
+- StoreManager.ENFORCE_PAYWALL = true（$2.99 一次性买断）
+
+步骤 1：GitHub 建公开仓库（公开仓库 macOS runner 免费）
+  打开 https://github.com/new
+  仓库名：quietscreen-ios
+  设为 Public，不要勾选 README / .gitignore / license
+
+步骤 2：本地推送代码（Windows Git Bash）
+  cd D:/Users/2026-12-24-07-48-48/QuietScreeniOS
+  git init
+  git add .
+  git commit -m "QuietScreen iOS 1.0"
+  git branch -M main
+  git remote add origin https://github.com/<你的GitHub用户名>/quietscreen-ios.git
+  git push -u origin main
+
+步骤 3：配置 GitHub Secrets
+  仓库 → Settings → Secrets and variables → Actions → New repository secret
+  从 build/secrets.env 复制对应值（该文件含敏感信息，切勿提交）：
+  CERT_P12_BASE64
+  PROFILE_BASE64
+  ASC_KEY_BASE64
+  CERT_PASSWORD
+  KEYCHAIN_PASS
+  另手动添加：
+  ASC_KEY_ID = 9CLT947FG3
+
+步骤 4：触发构建上传
+  仓库 → Actions → "QuietScreen iOS Release" → Run workflow
+  约 5-10 分钟，构建自动上传到 App Store Connect。
+
+步骤 5：App Store Connect 手动建 App 记录（API 禁止自动创建）
+  https://appstoreconnect.apple.com → 我的 App → + → 新建 App
+  平台 iOS，名称 QuietScreen（若重名请换，如 QuietScreen Privacy）
+  套件 ID：com.quietscreen.ios
+  SKU：QUIETSCREEN-2026
+  建好后把 App 的 Apple ID（数字）发我，我继续自动配置：
+  一次性内购 $2.99、隐私政策 URL、元数据、审核截图与送审。
+
+注意：
+- 若需要隐私政策公网 URL，需单独发布 QuietScreeniOS/legal-site（免费）。
+- 构建上传前请确认 App 记录已存在，否则 Xcode 会报 bundle id 不匹配。

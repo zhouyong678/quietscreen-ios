@@ -1,0 +1,7 @@
+build/
+*.p8
+*.p12
+*.mobileprovision
+secrets.env
+credentials.json
+.DS_Store

@@ -1,0 +1,46 @@
+APP NAME
+QuietScreen - Private Screen
+
+SUBTITLE
+One-Tap Privacy & Setup Guide
+
+CATEGORY
+Utilities
+
+DESCRIPTION
+QuietScreen gives you a clean, neutral screen in one tap when you hand your phone to someone else, work in a public place, or simply want a moment of privacy.
+
+PRIVATE SCREEN
+- Switch to a simple, distraction-free screen instantly.
+- Enter from the app, a Shortcut, or Back Tap (double tap).
+- Screenshot and screen-recording detection warns you immediately.
+- Face ID, Touch ID, or passcode is required to exit. Returning to the app from the background also requires re-authentication.
+
+PRIVACY CHECKLIST
+A step-by-step guide to the privacy controls built into iPhone:
+- Hide and Lock Apps
+- Lock Screen notification previews
+- Screen Time passcode and App Limits
+- Siri & Search suggestions
+- Home Screen widgets
+- Guided Access
+- Family Sharing
+- iCloud Backup and Find My sharing
+
+PRIVACY BY DESIGN
+Everything runs on your device. QuietScreen has no account, no servers, no analytics, and does not collect or transmit any personal data. Purchases are processed by Apple through StoreKit.
+
+Note: iOS does not allow third-party apps to hide other apps, block other apps' notifications, or lock the Home Screen. QuietScreen uses only official Apple APIs and guides you through system settings for full device privacy.
+
+KEYWORDS
+privacy, private screen, locked apps, guided access, screen time, lock screen, shared phone, passcode, face id, utilities
+
+PRIVACY POLICY (paste into App Store Connect and your website)
+QuietScreen does not collect, store, or transmit any personal data. All features operate locally on your device. Biometric authentication uses Apple's LocalAuthentication framework; your biometric data never leaves your device. Optional in-app purchases are processed by Apple via StoreKit; QuietScreen does not receive payment or billing details. We do not use analytics, advertising SDKs, or third-party trackers. Contact: 645373424@qq.com
+
+APP REVIEW NOTES (for App Review)
+To test the private screen:
+1. Open QuietScreen and tap "Enter Private Screen".
+2. To exit, long-press "Version 1.0" at the bottom or tap "Quick Tools" 5 times.
+3. Authenticate with Face ID, Touch ID, or device passcode.
+No login or credentials are required. All features are available offline.

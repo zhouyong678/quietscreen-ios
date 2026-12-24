@@ -5,7 +5,7 @@ on:
 
 jobs:
   build-upload:
-    runs-on: macos-15-intel
+    runs-on: macos-15
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -50,7 +50,7 @@ jobs:
           <plist version="1.0">
           <dict>
             <key>method</key><string>app-store</string>
-            <key>destination</key><string>upload</string>
+            <key>destination</key><string>export</string>
             <key>signingStyle</key><string>manual</string>
             <key>teamID</key><string>HA5UXG4JXU</string>
             <key>uploadSymbols</key><true/>
@@ -77,6 +77,18 @@ jobs:
             -archivePath build/QuietScreen.xcarchive \
             -exportOptionsPlist build/exportOptions.plist \
             -exportPath build/export
+
+      - name: Upload IPA to App Store Connect
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          IPA=$(ls build/export/*.ipa | head -1)
+          xcrun altool --upload-app --type ios \
+            --file "$IPA" \
+            --apiKey "$ASC_KEY_ID" \
+            --apiIssuer "$ASC_ISSUER_ID" \
+            --verbose
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
